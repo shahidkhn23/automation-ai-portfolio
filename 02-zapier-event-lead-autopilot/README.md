@@ -36,18 +36,29 @@ The situation: marketing teams copy sign-ups from a form into a spreadsheet by h
 - The scoring rubric is in the prompt. Each score has a written definition (5 = possible B2B customer, 1 = unclear), so results stay consistent and I can explain them to the sales team.
 - The language follows the customer. The confirmation and greeting are written in the language chosen in the form.
 
-## Test plan
+## Test run (4 December 2026)
 
-`test_signups.csv` contains 6 sign-ups with the expected result for each:
+I built and ran the Zap on Zapier's Professional trial and sent the 6 sign-ups from `test_signups.csv` to it. The names and emails in that file are messy on purpose (`MARK JENKINS`, `Lena.Hoffmann@...`) to check the Formatter steps.
 
-| Sign-up | Expected |
-|---|---|
-| German student, clear goal | Path B, German email |
-| Company managing 300 company cars | Path A, Slack alert |
-| German travel-agency professional | Path A or B, depending on score |
-| English student, "just curious" | Path B, English email |
-| Travel startup asking about partnership | Path A, Slack alert |
-| No consent given | Stopped at the filter, nothing stored |
+![Test run](tests/demo.gif)
+
+| Sign-up | Expected | Score | Result |
+|---|---|---|---|
+| German student, clear goal | Path B | 2 | Everyone else ✓ |
+| Company managing 300 company cars | Path A | 5 | Hot lead ✓ |
+| German travel-agency professional | A or B | 5 | Hot lead ✓ |
+| English student, "just curious" | Path B | 1 | Everyone else ✓ |
+| Travel startup asking about partnership | Path A | 5 | Hot lead ✓ |
+| No consent given | Stopped at filter | – | Filtered, nothing stored ✓ |
+
+Zap history shows 5 successful runs and 1 filtered run. All 5 stored records have title-cased names and lowercase emails. The AI wrote the reason and first line in the sign-up's language (German for Lena and Aylin, English for the others).
+
+What I changed for the test build, so the screenshots match:
+- A webhook (Catch Hook) instead of Google Forms, so I could send the test sign-ups directly.
+- A Zapier Table "Event Leads" instead of Google Sheets, with a `Path` column showing which branch each lead took.
+- Gmail, Google Calendar, Slack and the Delay steps are not in the test build. Steps 1–6 and the path logic are the same as the design above.
+
+Screenshots: `tests/zap-canvas.jpg`, `tests/zap-history.jpg`, `tests/table-names.jpg`, `tests/table-scores-paths.jpg`.
 
 ## Files
 
@@ -55,6 +66,7 @@ The situation: marketing teams copy sign-ups from a form into a spreadsheet by h
 - `docs/SETUP.md`: step-by-step build guide, including the full AI prompt
 - `email_templates.md`: confirmation and reminder emails (DE/EN)
 - `test_signups.csv`: test data with expected results
+- `tests/`: screenshots and GIF from the test run
 
 ## Plan note
-Zapier's free plan only runs two-step Zaps, so the full flow needs the 14-day Professional trial. A two-step version that keeps running on the free plan would be *Google Forms → Google Sheets*.
+Zapier's free plan only runs two-step Zaps, so the multi-step flow needs the Professional trial (that's what I used for the test run). A two-step version that keeps running on the free plan would be *Google Forms → Google Sheets*.

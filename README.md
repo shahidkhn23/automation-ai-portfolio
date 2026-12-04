@@ -16,7 +16,7 @@ Projects 01 to 04 are built around one made-up company, Rentora, a car rental fi
 | # | Project | Tools | Problem it solves |
 |---|---|---|---|
 | 01 | [Customer Review Intelligence](01-n8n-review-intelligence) | n8n, LLM via a chat API, Google Sheets, Slack, Gmail | Bilingual reviews read by hand, urgent ones missed, no weekly insight |
-| 02 | [Event Lead Autopilot](02-zapier-event-lead-autopilot) | Zapier, AI by Zapier, Google Forms/Sheets/Calendar, Gmail, Slack | Manual sign-up handling, generic emails, sales hears about hot leads too late |
+| 02 | [Event Lead Autopilot](02-zapier-event-lead-autopilot) | Zapier, AI by Zapier, Google Forms/Sheets/Calendar, Gmail, Slack | Manual sign-up handling, generic emails, sales hears about hot leads too late. Tested live with 6 sign-ups |
 | 03 | [Rentora Support Agent](https://github.com/shahidkhn23/rentora-support-agent) | Python, LLM API, tool calling, BM25 retrieval, 20 evals | Support questions about policies, availability and bookings in DE/EN, without leaking customer data |
 | 04 | [Review Insights on Real Data](04-review-insights-real-data) | Python, LLM API (optional) | Understand a company's customers from its public reviews |
 | 05 | [Student Rights Check](https://github.com/shahidkhn23/student-rights-check) | Python, rule engine, BM25 retrieval, AI agent mode, 1,208 tests | Students in Germany sign contracts they don't understand and don't know their rights |
