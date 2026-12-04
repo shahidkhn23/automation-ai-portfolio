@@ -64,16 +64,15 @@ assistant-a                 …/5             …%               …
 assistant-b                 …/5             …%               …
 ```
 
-## Results so far
+## Results
 
 | Assistant | Tasks solved | Hidden tests passed | Security flags | Follow-up prompts |
 |---|---|---|---|---|
 | Assistant A (chat model, 11 Nov 2026) | 5/5 | 31/31 (100 %) | 0 | 0 |
-| Assistant B (IDE assistant) | _pending_ | | | |
 
 How I got the Assistant A submission: the model only received the five `PROMPT.md` files, never `test_task.py` or `reference/`, and I saved each answer unchanged after one attempt. Readability is blank in `notes.csv` because a human reviewer should score it, not the model.
 
-One caveat: I wrote the tasks and hidden tests with help from an AI assistant, so a model from the same family may have a home advantage, because it could expect the same edge cases. The result only means something once there's a second assistant to compare against and a human has reviewed the readability.
+One caveat: I wrote the tasks and hidden tests with help from an AI assistant, so a model from the same family may have a home advantage, because it could expect the same edge cases. So far I've scored one assistant. The harness is built to compare several, and the comparison only becomes meaningful once a second assistant runs the same five tasks and a human has reviewed the readability. That's the next step.
 
 ## Design decisions
 
