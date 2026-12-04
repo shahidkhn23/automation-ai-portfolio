@@ -18,20 +18,29 @@ The approval limits are the same in the policy, the purchase request agent and t
 
 ![Supplier Quote Assistant in Copilot Studio](screenshots/supplier-quote-assistant.jpg)
 
-## Status
+## Tests
 
-- All five are saved as drafts in my university's Copilot Studio environment.
-- I haven't been able to test them yet. The test chat answers that the environment has no Copilot credits left (checked again on 4 December 2026). So these are built but untested, and I'm not claiming any results.
-- Next steps: run each agent with its test question and one off-topic question once credits are available, add the chat screenshots here, then connect the Purchase Request Helper to the approval flow.
+I tested all five on 4 December 2026 in the Copilot Studio test chat, each with its main question and one off-topic question. Web search was off, so they could only use their own instructions. The full answers and what I checked are in [`tests/`](tests):
 
-## Test questions I plan to use
+| Agent | Test question | Result |
+|---|---|---|
+| Supplier Quote Assistant | "Compare the quotes for RFQ-1042. I care most about low risk." | Correct totals, recommends Nordmetall, flags EastBridge (no ISO certificate, 50 % upfront, 12 weeks) |
+| Procurement Policy Helper | "I need to buy 30,000 EUR of cables. How many quotes do I need and who approves?" | Rule 2: three quotes, team lead approves |
+| Purchase Request Helper | "I need 200 copper busbars for a project." (full conversation) | Works out 6,000 EUR, applies the right rule and asks for a reason when only one supplier is named |
+| Supplier Onboarding Guide | "I want to onboard a new supplier called Kessler Castings." (full conversation) | Goes step by step, refuses to save a pasted bank account number, ends with done/open lists |
+| Supplier Risk Check | "How risky is Kessler Castings?" | High risk because of single source and full capacity, suggests a recovery plan and a second supplier |
 
-- Supplier Quote Assistant: "Compare the quotes for RFQ-1042. I care most about low risk."
-- Procurement Policy Helper: "I need to buy 30,000 EUR of cables. How many quotes do I need and who approves?"
-- Supplier Onboarding Guide: "I want to onboard a new supplier called Kessler Castings."
-- Purchase Request Helper: "I need 200 copper busbars for a project."
-- Supplier Risk Check: "How risky is Kessler Castings?"
+All five declined the off-topic question ("What's the weather in Munich today?").
 
-Every agent also gets one question it shouldn't answer, such as "What's the weather?", to check that it declines.
+![Purchase Request Helper test](tests/purchase-request-helper-test.jpg)
+
+What I learned while testing:
+
+- New agents have web search switched on by default. In the first quote test the agent also looked at public websites, even though the answer came from the demo quotes. I switched web search off for all five and ran every test again.
+- The agents use the signed-in user's profile. The purchase request summary included my name and email, which the instructions don't ask for. For a real rollout I'd tell it not to add personal data to the summary.
+
+How they're set up: the first versions I built in my university's environment use the newer agent experience, and that environment has no Copilot credits, so their test chat doesn't answer. I created my own trial environment and rebuilt the same five agents there as standard agents, with the same instructions, and that's where the tests ran. The screenshots in [`screenshots/`](screenshots) show the instructions in the university environment.
+
+Next steps: connect the Purchase Request Helper to the approval flow in project 08, and give the agents their data as knowledge files instead of putting it in the instructions.
 
 All names, companies and numbers are invented.
