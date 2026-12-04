@@ -1,8 +1,8 @@
 # Coding Assistant Evaluation
 
-A reproducible way to compare AI coding assistants (any IDE assistant or chat model) on the **same tasks**, with **hidden tests**, a **security scan** and an **enterprise-fit rubric**, instead of judging them by feel.
+A way to compare AI coding assistants (any IDE assistant or chat model) that you can repeat. Every assistant gets the same tasks, the tests stay hidden, and there's a security scan and a rubric for how well it fits a company. The point is to decide by evidence and not by feel.
 
-The question a company actually has is not "which assistant is smartest?" but: *which one writes correct, secure code for our kind of work, and can be run in a controlled, governed way?* This project turns that into numbers.
+What a company really wants to know isn't which assistant is the smartest. It's which one writes correct, secure code for their kind of work and can be run in a controlled way. This project tries to turn that into numbers.
 
 ## How it works
 
@@ -20,7 +20,7 @@ RUBRIC.md    ──►  + manual criteria (rework, readability) + enterprise fit
 
 ## The tasks
 
-Five small tasks that mirror everyday enterprise development, each with hidden tests that check the edge cases a careless answer misses:
+Five small tasks that look like everyday work in a company. Each has hidden tests for the edge cases that a careless answer misses:
 
 | Task | Type | What the hidden tests catch |
 |---|---|---|
@@ -32,7 +32,7 @@ Five small tasks that mirror everyday enterprise development, each with hidden t
 
 ## The harness checks itself
 
-An evaluation is only worth something if it can tell good code from bad. Every task ships a correct reference solution and a deliberately broken one:
+An evaluation is only useful if it can tell good code from bad code. So every task comes with a correct reference solution and a deliberately broken one:
 
 ```bash
 python evaluate.py --self-test
@@ -71,15 +71,15 @@ assistant-b                 …/5             …%               …
 | Assistant A (chat model, 11 Nov 2026) | 5/5 | 31/31 (100 %) | 0 | 0 |
 | Assistant B (IDE assistant) | _pending_ | | | |
 
-How the Assistant A submission was made: the model got only the five `PROMPT.md` files, never `test_task.py` or `reference/`, and each answer was saved unchanged in one attempt. Readability is left blank in `notes.csv` because a human reviewer scores it, not the model itself.
+How I got the Assistant A submission: the model only received the five `PROMPT.md` files, never `test_task.py` or `reference/`, and I saved each answer unchanged after one attempt. Readability is blank in `notes.csv` because a human reviewer should score it, not the model.
 
-**Caveat:** the tasks and hidden tests were also written with help from an AI assistant, so a model from that family may have a home advantage (it may anticipate the same edge cases it would test for). The comparison against a second assistant and a human review of readability are what make the result meaningful.
+One caveat: I wrote the tasks and hidden tests with help from an AI assistant, so a model from the same family may have a home advantage, because it could expect the same edge cases. The result only means something once there's a second assistant to compare against and a human has reviewed the readability.
 
 ## Design decisions
 
-- **Hidden tests, same prompt.** Assistants never see the tests, so they can't be optimised for them; everyone gets the identical prompt.
-- **Isolation.** Each solution runs in its own temp folder in an isolated Python process with a timeout, so a hanging or harmful answer can't affect the others.
-- **Security flags are hints, not verdicts.** The pattern scan (string-built SQL, `eval`, `shell=True`, hard-coded secrets, bare `except`) marks code for a human reviewer; task 03's injection tests give the hard evidence.
-- **Enterprise fit is scored separately.** Data protection, admin control, audit logs and licensing (Part B of `RUBRIC.md`) decide whether a tool can be rolled out at all, regardless of code quality.
+- Hidden tests and the same prompt for everyone. The assistants never see the tests, so they can't be tuned for them.
+- Isolation. Each solution runs in its own temp folder in a separate Python process with a timeout, so an answer that hangs or does something harmful can't affect the others.
+- The security flags are hints, not verdicts. The pattern scan (string-built SQL, `eval`, `shell=True`, hard-coded secrets, bare `except`) marks code for a human to look at. The injection tests in task 03 are the hard evidence.
+- Enterprise fit is scored separately. Data protection, admin control, audit logs and licensing (Part B of `RUBRIC.md`) decide whether a tool can be rolled out at all, however good its code is.
 
 Python 3.10+, standard library only.

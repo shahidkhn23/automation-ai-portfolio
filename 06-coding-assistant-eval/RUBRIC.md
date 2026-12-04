@@ -2,7 +2,7 @@
 
 An AI coding assistant is only useful in a company if its code is correct **and** the tool fits controlled, governed development processes. The rubric therefore has two parts: what the code does (measured) and how the tool can be run in an enterprise (assessed).
 
-## Part A — Code quality on the same tasks (measured, 70 %)
+## Part A: Code quality on the same tasks (measured, 70 %)
 
 | Criterion | Weight | How it is measured |
 |---|---|---|
@@ -13,7 +13,7 @@ An AI coding assistant is only useful in a company if its code is correct **and*
 
 Every assistant gets the identical `PROMPT.md` per task, in a fresh session, with no hints from the tests. If a solution fails, the reviewer may send at most two follow-up prompts that describe the observed problem (not the fix), and records them in `notes.csv`.
 
-## Part B — Enterprise fit (assessed, 30 %)
+## Part B: Enterprise fit (assessed, 30 %)
 
 Scored 1–5 from vendor documentation and admin settings, with the source noted for each score.
 

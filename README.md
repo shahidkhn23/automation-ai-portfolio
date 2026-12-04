@@ -1,17 +1,17 @@
-# Shahid Saleem — Automation & AI Portfolio
+# Shahid Saleem: Automation & AI Portfolio
 
 [![tests](https://github.com/shahidkhn23/automation-ai-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/shahidkhn23/automation-ai-portfolio/actions/workflows/tests.yml)
 
-Nine projects in automation and applied AI, with a focus on **making AI reliable**: validated outputs, guardrails in code, and evaluations that measure whether things actually work.
+Nine projects in automation and applied AI. What I care about most is making AI reliable: checking its outputs, putting guardrails in code and running evaluations that show whether things really work.
 
 ## Start here
 
-Short on time? Look at these two:
+If you're short on time, look at these two:
 
-- **[05 Student Rights Check](https://github.com/shahidkhn23/student-rights-check)**: an AI agent that checks students' contracts and answers questions about their rights in Germany. It may only cite laws from 1,200 hand-verified rules, and this is enforced in code.
-- **[03 Rentora Support Agent](https://github.com/shahidkhn23/rentora-support-agent)**: a bilingual support agent with tool calling, a privacy check inside the tool, and 20 evals including prompt-injection attacks. There's a 28-second demo video.
+- [05 Student Rights Check](https://github.com/shahidkhn23/student-rights-check): an AI agent that checks students' contracts and answers questions about their rights in Germany. It can only cite laws from 1,200 rules that I verified by hand, and the code enforces that.
+- [03 Rentora Support Agent](https://github.com/shahidkhn23/rentora-support-agent): a bilingual support agent with tool calling, a privacy check inside the tool and 20 evals, including prompt-injection attacks. There's a 28-second demo video.
 
-Projects 01–04 are built around one fictional company, **Rentora** (car rental, Germany): the support agent answers customers, the n8n flow listens to what they say in reviews, the Zapier flow turns event sign-ups into leads, and project 04 applies the review analysis to real public reviews. Project 05 checks contracts and answers questions about students' rights in Germany. Project 06 compares AI coding assistants on the same tasks with hidden tests. Project 07 is a small n8n flow that turns a contract text into a cancel-by date and a calendar reminder. Projects 08 and 09 are Microsoft tools: a Power Automate approval flow and five Copilot Studio procurement agents. Projects 03 and 05 live in their own repositories.
+Projects 01 to 04 are built around one made-up company, Rentora, a car rental firm in Germany. The support agent answers customers, the n8n flow reads what they write in reviews, the Zapier flow turns event sign-ups into leads, and project 04 runs the review analysis on real public reviews. Project 05 checks contracts and answers questions about students' rights in Germany. Project 06 compares AI coding assistants on the same tasks with hidden tests. Project 07 is a small n8n flow that turns a contract text into a cancel-by date and a calendar reminder. Projects 08 and 09 use Microsoft tools: a Power Automate approval flow and five Copilot Studio procurement agents. Projects 03 and 05 live in their own repositories.
 
 | # | Project | Tools | Problem it solves |
 |---|---|---|---|
@@ -27,19 +27,19 @@ Projects 01–04 are built around one fictional company, **Rentora** (car rental
 
 ## Quality
 
-Every push runs checks in CI. In this repo: a smoke test of the review tool and a self-test proving the coding-assistant harness tells correct code from broken code. The support agent (unit tests and 20 offline evals, including 5 prompt-injection and data-leak attacks) and Student Rights Check (1,208 tests) run their own CI in their repositories.
+Every push runs checks in CI. In this repo that's a smoke test of the review tool and a self-test that shows the coding-assistant harness can tell correct code from broken code. The support agent (unit tests and 20 offline evals, 5 of them prompt-injection and data-leak attacks) and Student Rights Check (1,208 tests) run their own CI in their own repositories.
 
 ## Design decisions
 
-**Validating AI output.** Models sometimes return wrong formats or invented values. Every AI result is checked against allowed values, with a rule-based fallback, so no review gets lost.
+Checking AI output. Models sometimes return the wrong format or values they made up. So every AI result is checked against a list of allowed values, with a rule-based fallback, and no review gets lost.
 
-**Privacy rule in code, not in the prompt.** Prompts can be manipulated; code can't be talked out of a rule. The name check before sharing booking data therefore runs inside the tool, and a unit test feeds it manipulated names.
+Privacy rule in code, not in the prompt. A prompt can be manipulated, but code can't be talked out of a rule. That's why the name check before booking data is shared runs inside the tool, and a unit test throws manipulated names at it.
 
-**Grounded answers.** Student Rights Check only cites laws that appear in a verified tool result; this is enforced in code, with one retry and then a fallback to the verified text.
+Grounded answers. Student Rights Check only cites laws that show up in a verified tool result. The code enforces this with one retry, and then it falls back to the verified text.
 
-**Evaluation before opinion.** The support agent is measured with expected tools, required facts and forbidden facts; coding assistants are measured with hidden tests on identical prompts.
+Measure first, opinions later. The support agent is scored on expected tools, required facts and forbidden facts. The coding assistants get hidden tests and identical prompts.
 
-**n8n vs Zapier.** Zapier is the fastest option for business users, with a huge app catalogue and per-task pricing. n8n gives more control, supports code nodes, can be self-hosted (useful for GDPR) and is cheaper at volume.
+n8n or Zapier. Zapier is the quickest option for business users, with a huge app catalogue and pricing per task. n8n gives you more control, supports code nodes, can be self-hosted (good for GDPR) and gets cheaper at volume.
 
 ## Run everything for free
 
@@ -50,7 +50,7 @@ Every push runs checks in CI. In this repo: a smoke test of the review tool and 
 | Zapier flow (02) | 14-day Professional trial (no card) |
 | Review analysis (04), Student Rights Check (05), evaluation harness (06) | Run offline, no key needed |
 
-Free tiers have rate limits and change over time.
+Free tiers have rate limits and they change over time.
 
 ## License
 

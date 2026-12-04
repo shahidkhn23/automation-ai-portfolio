@@ -1,8 +1,8 @@
-# Event Lead Autopilot — Zapier + AI
+# Event Lead Autopilot (Zapier + AI)
 
-A Zapier automation that handles everything after someone signs up for an event (a fictional customer event of the car-rental company): **cleaning the data, GDPR consent check, AI lead scoring, a personalised confirmation in German or English, calendar invite, sales alert for hot leads, and a reminder the day before.**
+A Zapier automation that takes care of everything after someone signs up for an event (a made-up customer event of the car rental company). It cleans the data, checks GDPR consent, scores the lead with AI, sends a personal confirmation in German or English, adds a calendar invite, alerts sales about hot leads and sends a reminder the day before.
 
-The problem: marketing teams copy sign-ups from forms into spreadsheets by hand, send generic emails, and sales finds out about interesting companies days later.
+The situation: marketing teams copy sign-ups from a form into a spreadsheet by hand, send the same email to everyone, and sales hears about interesting companies days later.
 
 ![Zap diagram](docs/zap-diagram.png)
 
@@ -30,11 +30,11 @@ The problem: marketing teams copy sign-ups from forms into spreadsheets by hand,
 
 ## Design decisions
 
-- **GDPR gate first.** The consent filter runs before any AI call, sheet row or email. Without consent, nothing is stored or sent.
-- **AI returns fields, not prose.** The AI step outputs `lead_score` (1–5), `reason`, `first_line` and `greeting` as separate fields. Routing uses the numeric score, so a creative answer from the model can't send a lead down the wrong path.
-- **A rule backs up the AI.** Every sign-up of type "Company" goes to sales, whatever score the AI gives. A business-critical lead never depends on the model alone.
-- **Scoring rubric in the prompt.** Each score has a written definition (5 = possible B2B customer, 1 = unclear), so results are consistent and explainable to the sales team.
-- **Language follows the customer.** The confirmation and greeting are written in the language chosen in the form.
+- GDPR gate first. The consent filter runs before any AI call, sheet row or email. Without consent, nothing is stored or sent.
+- The AI returns fields, not prose. The AI step outputs `lead_score` (1–5), `reason`, `first_line` and `greeting` as separate fields. Routing uses the numeric score, so a creative answer from the model can't send a lead down the wrong path.
+- A rule backs up the AI. Every sign-up of type "Company" goes to sales, whatever score the AI gives, so an important lead never depends on the model alone.
+- The scoring rubric is in the prompt. Each score has a written definition (5 = possible B2B customer, 1 = unclear), so results stay consistent and I can explain them to the sales team.
+- The language follows the customer. The confirmation and greeting are written in the language chosen in the form.
 
 ## Test plan
 
@@ -51,10 +51,10 @@ The problem: marketing teams copy sign-ups from forms into spreadsheets by hand,
 
 ## Files
 
-- `docs/zap-diagram.png` — the flow
-- `docs/SETUP.md` — step-by-step build guide, including the full AI prompt
-- `email_templates.md` — confirmation and reminder emails (DE/EN)
-- `test_signups.csv` — test data with expected results
+- `docs/zap-diagram.png`: the flow
+- `docs/SETUP.md`: step-by-step build guide, including the full AI prompt
+- `email_templates.md`: confirmation and reminder emails (DE/EN)
+- `test_signups.csv`: test data with expected results
 
 ## Plan note
-Zapier's free plan only runs two-step Zaps. The full flow runs on the 14-day Professional trial. A two-step version that keeps running on the free plan: *Google Forms → Google Sheets*.
+Zapier's free plan only runs two-step Zaps, so the full flow needs the 14-day Professional trial. A two-step version that keeps running on the free plan would be *Google Forms → Google Sheets*.

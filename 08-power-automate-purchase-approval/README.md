@@ -6,10 +6,10 @@ It follows the same 5,000 EUR rule as the Purchase Request Helper agent in [proj
 
 ## How it works
 
-1. **Trigger.** You start the flow by hand and fill in five fields: item, quantity, total price in EUR, needed-by date and reason.
-2. **Check.** One condition compares the total price with the 5,000 EUR limit.
-3. **5,000 EUR or more.** The flow asks an approver and then emails the decision to the requester.
-4. **Under 5,000 EUR.** The flow emails the requester that no approval is needed.
+1. Trigger. You start the flow by hand and fill in five fields: item, quantity, total price in EUR, needed-by date and reason.
+2. Check. One condition compares the total price with the 5,000 EUR limit.
+3. 5,000 EUR or more. The flow asks an approver and then emails the decision to the requester.
+4. Under 5,000 EUR. The flow emails the requester that no approval is needed.
 
 Connectors used: Approvals and Office 365 Outlook. Both sign in with a normal work or school account.
 
