@@ -13,6 +13,10 @@ It follows the same 5,000 EUR rule as the Purchase Request Helper agent in [proj
 
 Connectors used: Approvals and Office 365 Outlook. Both sign in with a normal work or school account.
 
+![The 4 December run: the total is under 5,000 EUR, so the approval steps are skipped and the no-approval email goes out](screenshots/demo.gif)
+
+*The real run from 4 December 2026: 200 copper busbars for 3,200 EUR. Under 5,000 EUR, so the approval steps are skipped (grey) and the "no approval needed" email is sent (green).*
+
 ![The flow in the Power Automate designer](screenshots/flow-designer.jpg)
 
 ## Test run

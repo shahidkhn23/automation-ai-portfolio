@@ -4,6 +4,10 @@ Five small agents for a buyer's day in strategic procurement: comparing quotes, 
 
 All five work the same way. Each one has its own written instructions with a narrow job, the made-up demo data it may use, and clear rules: only answer from that data, never invent prices or suppliers, never ask for bank details, decline off-topic questions and remind the buyer that the final decision is theirs. I didn't add knowledge files, topics or extra tools. The rules and data live in the instructions.
 
+![Live test: the Procurement Policy Helper answers a policy question and declines an off-topic one](tests/demo.gif)
+
+*A real test in the Copilot Studio test chat: it names the right rule for 30,000 EUR and declines a question about the weather.*
+
 The full instructions of each agent are in [`agents/`](agents), copied from Copilot Studio, and there's a screenshot of each one in [`screenshots/`](screenshots).
 
 | Agent | What it does | Instructions |
