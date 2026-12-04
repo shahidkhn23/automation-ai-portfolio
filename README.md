@@ -23,7 +23,7 @@ Projects 01 to 04 are built around one made-up company, Rentora, a car rental fi
 | 06 | [Coding Assistant Evaluation](06-coding-assistant-eval) | Python, hidden tests, security scan, scoring rubric | Choosing an AI coding assistant for a company by evidence, not by feel |
 | 07 | [Contract Deadline Guard](07-n8n-contract-deadline-guard) | n8n, webhook, JavaScript, calendar (.ics) | Missing the last day to cancel a contract because the notice period is buried in the text |
 | 08 | [Purchase Request Approval](08-power-automate-purchase-approval) | Power Automate, Approvals, Outlook | Purchase requests above a limit need an approver, and small ones shouldn't wait |
-| 09 | [Procurement Agents](09-copilot-studio-procurement-agents) | Microsoft Copilot Studio, knowledge sources, topics, Power Automate | Buyers compare quotes, look up policy and onboard suppliers by hand |
+| 09 | [Procurement Agents](09-copilot-studio-procurement-agents) | Microsoft Copilot Studio, agent instructions, grounding rules | Buyers compare quotes, look up policy and onboard suppliers by hand |
 
 ## Quality
 

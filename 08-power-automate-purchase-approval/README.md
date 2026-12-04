@@ -13,16 +13,19 @@ It follows the same 5,000 EUR rule as the Purchase Request Helper agent in [proj
 
 Connectors used: Approvals and Office 365 Outlook. Both sign in with a normal work or school account.
 
+![The flow in the Power Automate designer](screenshots/flow-designer.jpg)
+
 ## Test run
 
 On 4 December 2026 I ran it with made-up data: 200 copper busbars (demo), 3,200 EUR total. It took the under-5,000 branch, sent the "no approval needed" email, and the run finished as succeeded. A test run on 1 December also succeeded. I haven't run the approval branch end to end yet.
 
-## Status, honestly
+![Run history: both runs succeeded](screenshots/flow-run-history.jpg)
+
+## Status
 
 - The flow is saved and switched on in my university's Power Automate environment.
 - It uses made-up data only. No real company or supplier data is involved.
 - The approval branch (5,000 EUR or more) is built but not yet exercised in a run.
-- There are no screenshots in this repository yet.
 
 ## Why a flow and not just the agent
 
