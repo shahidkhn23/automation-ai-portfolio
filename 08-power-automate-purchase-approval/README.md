@@ -21,7 +21,15 @@ Connectors used: Approvals and Office 365 Outlook. Both sign in with a normal wo
 
 ## Test run
 
-On 4 December 2026 I ran it with made-up data: 200 copper busbars (demo), 3,200 EUR total. It took the under-5,000 branch, sent the "no approval needed" email, and the run finished as succeeded. A test run on 1 December also succeeded. I haven't run the approval branch end to end yet.
+Both branches have now run with made-up data.
+
+**Under 5,000 EUR (4 December 2026).** 200 copper busbars (demo), 3,200 EUR total. The flow took the under-5,000 branch, sent the "no approval needed" email and finished as succeeded. A test run on 1 December also succeeded.
+
+**5,000 EUR or more (5 December 2026).** 4 transformer cooling fan sets (demo), 7,800 EUR total. The flow sent an approval request with all five fields in the details, I approved it in the Power Automate approvals centre with a short comment, and the flow emailed the decision. The run took 1 min 59 s, almost all of it waiting for the approver.
+
+![The approval run: request, approval and the finished run](screenshots/approval-demo.gif)
+
+![Run view: True branch, Ask the approver and Email the decision both succeeded](screenshots/approval-run.jpg)
 
 ![Run history: both runs succeeded](screenshots/flow-run-history.jpg)
 
@@ -29,7 +37,7 @@ On 4 December 2026 I ran it with made-up data: 200 copper busbars (demo), 3,200 
 
 - The flow is saved and switched on in my university's Power Automate environment.
 - It uses made-up data only. No real company or supplier data is involved.
-- The approval branch (5,000 EUR or more) is built but not yet exercised in a run.
+- Both branches have been tested in real runs (see above). In the test, I was requester and approver at the same time; in real use the approver would be a manager.
 
 ## Why a flow and not just the agent
 
