@@ -84,6 +84,26 @@ Self-hosted n8n (Docker) + a free-tier chat API, open-weight 120B model, the 5 r
 - On 11 Nov the brake review was labelled `safety` (on 8 Nov: `car_condition`). Same input, different label. LLM output isn't fully deterministic, which is why the validation step is there.
 - First run failed with `401 Invalid API Key` (credential typo). The fallback kicked in as designed: the review was still answered, logged and flagged instead of being lost.
 
+## Re-run on 5 Dec 2026
+Same setup, same 5 reviews, run again to check the flow still works. All 5 executions succeeded (about 2.8–4.3 s each including the Sheets write; the AI response came back in 0.8–1.8 s).
+
+![Successful run on 5 Dec](docs/n8n-run-2026-12-05.jpg)
+
+| Review | AI result | Escalated |
+|---|---|---|
+| DE, 1★, 50 min wait | negative · pickup_wait · German reply | yes |
+| EN, 5★, quick pickup | positive · English reply | no |
+| DE, 2★, old scratch, legal threat | negative · damage_claim · urgency high | yes |
+| EN, 3★, app crash | neutral · booking_app | no |
+| EN, 1★, brake warning light | negative · car_condition · urgency high | yes |
+
+- Escalation 5/5 and reply language 5/5 again.
+- The brake review was labelled `car_condition` this time (11 Nov: `safety`). Earlier runs today also gave `safety`. Same input, different label, which is why escalation does not depend on one field.
+- The German wait review got urgency `low` (11 Nov: `medium`). It was still escalated by the rule "negative and 1–2 stars".
+- The Google Sheets login had expired since November (the Google app is in testing mode). The first runs failed at the Sheets step while the reviews were still answered. After reconnecting, all 5 rows were appended:
+
+![Rows in the Reviews sheet](docs/google-sheet-2026-12-05.jpg)
+
 ## Next steps
 - Pull reviews automatically from the Google Business Profile API instead of the webhook
 - Approve-and-send replies from Slack buttons
