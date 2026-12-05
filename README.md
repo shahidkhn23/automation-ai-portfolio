@@ -15,13 +15,13 @@ Projects 01 to 04 are built around one made-up company, Rentora, a car rental fi
 
 | # | Project | Tools | Problem it solves |
 |---|---|---|---|
-| 01 | [Customer Review Intelligence](01-n8n-review-intelligence) | n8n, LLM via a chat API, Google Sheets, Slack, Gmail | Bilingual reviews read by hand, urgent ones missed, no weekly insight |
+| 01 | [Customer Review Intelligence](01-n8n-review-intelligence) | n8n, LLM via a chat API, Google Sheets, Slack, Gmail | Bilingual reviews read by hand, urgent ones missed, no weekly insight. Re-tested 5 Dec 2026 |
 | 02 | [Event Lead Autopilot](02-zapier-event-lead-autopilot) | Zapier, AI by Zapier, Google Forms/Sheets/Calendar, Gmail, Slack | Manual sign-up handling, generic emails, sales hears about hot leads too late. Tested live with 6 sign-ups |
 | 03 | [Rentora Support Agent](https://github.com/shahidkhn23/rentora-support-agent) | Python, LLM API, tool calling, BM25 retrieval, 20 evals | Support questions about policies, availability and bookings in DE/EN, without leaking customer data |
 | 04 | [Review Insights on Real Data](04-review-insights-real-data) | Python, LLM API (optional) | Understand a company's customers from its public reviews |
 | 05 | [Student Rights Check](https://github.com/shahidkhn23/student-rights-check) | Python, rule engine, BM25 retrieval, AI agent mode, 1,208 tests | Students in Germany sign contracts they don't understand and don't know their rights |
 | 06 | [Coding Assistant Evaluation](06-coding-assistant-eval) | Python, hidden tests, security scan, scoring rubric | Choosing an AI coding assistant for a company by evidence, not by feel |
-| 07 | [Contract Deadline Guard](07-n8n-contract-deadline-guard) | n8n, webhook, JavaScript, calendar (.ics) | Missing the last day to cancel a contract because the notice period is buried in the text |
+| 07 | [Contract Deadline Guard](07-n8n-contract-deadline-guard) | n8n, webhook, JavaScript, calendar (.ics) | Missing the last day to cancel a contract because the notice period is buried in the text. Tested in n8n |
 | 08 | [Purchase Request Approval](08-power-automate-purchase-approval) | Power Automate, Approvals, Outlook | Purchase requests above a limit need an approver, and small ones shouldn't wait. Both branches tested |
 | 09 | [Procurement Agents](09-copilot-studio-procurement-agents) | Microsoft Copilot Studio, agent instructions, grounding rules, 5 tested conversations | Buyers compare quotes, look up policy and onboard suppliers by hand |
 
@@ -46,8 +46,9 @@ n8n or Zapier. Zapier is the quickest option for business users, with a huge app
 | Part | Free option |
 |---|---|
 | AI agent (03) | Runs offline with no key. For a real model: any chat API with a free tier, set `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` |
-| n8n workflow (01) | Self-hosted n8n Community edition (Docker) + `workflow-free.json` |
-| Zapier flow (02) | 14-day Professional trial (no card) |
+| n8n workflows (01, 07) | Self-hosted n8n Community edition (Docker); 01 uses `workflow-free.json` |
+| Zapier flow (02) | Professional trial (no card) |
+| Power Automate (08), Copilot Studio (09) | A university Microsoft 365 account; the agents were tested in a free Copilot Studio trial environment |
 | Review analysis (04), Student Rights Check (05), evaluation harness (06) | Run offline, no key needed |
 
 Free tiers have rate limits and they change over time.
