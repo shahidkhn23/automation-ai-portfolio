@@ -35,6 +35,22 @@ curl -X POST https://<your-n8n>/webhook/contract-deadlines \
 
 The logic itself runs without n8n: `node test.js`.
 
+## Tested in n8n (5 Dec 2026)
+
+Self-hosted n8n 2.46.6 (Docker), `workflow.json` imported unchanged, run through the test webhook. 4 runs, all succeeded, 90–254 ms each.
+
+![Canvas after a successful run](docs/n8n-canvas-test-run.jpg)
+
+| Input | Result |
+|---|---|
+| `sample_contract_de.txt` (WG room, ends 31.08.2027, 3 months notice) | cancel by **2027-05-31**, 177 days left, auto-renewal warning, .ics returned |
+| `sample_contract_en.txt` (gym, ends 2027-03-31, 4 weeks notice) | cancel by **2027-03-03**, 88 days left, auto-renewal warning, .ics returned |
+| Phone contract without end date or notice period | no guess: `cancel_by: null` and two warnings ("Check the contract by hand") |
+
+All three match the dates worked out by hand. The calendar file has a reminder 14 days before the cancel date.
+
+![Executions list](docs/n8n-executions.jpg)
+
 ## How it is built
 
 - `extract.js` holds all the logic. `build_workflow.py` copies it into the n8n Code node, so the tested code and the workflow code are the same.
@@ -47,6 +63,6 @@ The logic itself runs without n8n: `node test.js`.
 - It finds dates and periods with patterns, so unusual wording can be missed. Always read the contract.
 - It does not know about legal rules for specific contract types or special rights to cancel.
 - General information, not legal advice.
-- I validated `workflow.json` as JSON and ran the exact Code-node text in Node. I have not imported it into a running n8n instance.
+- Tested with the test webhook in a self-hosted n8n; not running 24/7 on a public server.
 
 To rebuild after changing the logic: `python build_workflow.py`.
